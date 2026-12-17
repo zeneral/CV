@@ -1,90 +1,378 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My CV</title>
-    <style>
-        body {
-            
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #0b0b0b;
-        }
-        .container {
-            font-family: "Source Code Pro", serif;
-            font-optical-sizing: auto;
-            font-style: normal;
-            color: white;
-            max-width: 800px;
-            margin: 40px auto;
-            background: #141513;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-        }
-        h1, h2 {
-            color: #333;
-        }
-        .section {
-            margin-bottom: 20px;
-        }
-        .contact {
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .oldContainer{
-            color: white;
-            border-style: inset;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1 class = "oldContainer">Manish Dhakal</h1>
-        <p><strong>Computer Science and IT Student</strong></p>
-        
-        <div class="section">
-            <p>Email: dhakalm909@gmail.com</p>
-            <a href = "https://github.com/mini-M-py">Github</a>
-            <a href = "https://www.linkedin.com/in/manish-dhakal-b3760a349/">Linkedin</a> 
-            <a href = "https://x.com/MiniM_DOfficial?t=CuskxSAYuuE9dxpVUYKAig&s=09">Twitter</a>   
-            <a href = "https://www.facebook.com/profile.php?id=100078372278205">Facebook</a>   
-        </div>
-        
-        <div class="section">
-            <h2 class = "oldContainer">About Me</h2>
-            <p>I am a student with intermediate programming skills and a strong foundation in networking, Linux, and system administration. Eager to learn and apply my knowledge to real-world challenges.</p>
-        </div>
-        
-        <div class="section">
-            <h2 class = "oldContainer">Experience</h2>
-            <ul>
-                <li>Strong understanding of core programming concepts including memory management, pointers and overall programming in C and python</li>
-                <li> alongside proficient knowlegde of Object Oriented Programming conecpt, data structures and modern C++ features.</li>
-                <li>Hands-on experience managing Linux systems, including package management, user permissions, and automation with shell scripting.</li>
-                <li>Troubleshot system and network issues, gaining practical problem-solving skills.</li>
-                <p>Although I don't have any formal work experience yet I have worked on my personal projects.</p>
-                <li><strong>Projects: </strong><a href="https://github.com/mini-M-py/mini_messenger.git">Messenger webapp</a></li>
-            <ul>
-        </div>
-        
-        <div class="section">
-            <h2 class = "oldContainer">Education</h2>
-            <p><strong>Degree</strong> - BSc. CSIT (TU) (2023-present)</p>
-        </div>
-        
-        <div class="section">
-            <h2 class = "oldContainer">Skills</h2>
-            <ul>
-                <li>Progamming Languages: C, C++, Python</li>
-                <li>System Administration: Package Management on Linux, Server Configuration</li>
-                <li>Tools: Git, Github, SSH</li>
-            </ul>
-        </div>
-    </div>
-</body>
-</html>
 
+<head>
+  <meta charset="utf-8">
+  <title>Manish Dhakal — CV.EXE</title>
+  <meta name="claude:search"
+    content="A retro CRT-monitor style CV page for Manish Dhakal, a computer science and IT student. Green phosphor terminal text with scanlines, flicker, glow and a fisheye barrel distortion on the screen. Lists about, experience, education and skills.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root {
+      --bg: #020a04;
+      --fg: #4dff7a;
+      --dim: #1f9e45;
+      --hot: #c8ffd6;
+      --bezel: #1b1a17;
+      --bezel2: #0d0c0a;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: var(--bezel2);
+      overflow: hidden
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "VT323", "Courier New", monospace
+    }
+
+    .monitor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      padding: clamp(10px, 2.5vw, 28px);
+      background: linear-gradient(145deg, #2a2823, var(--bezel) 40%, var(--bezel2));
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 2px #3a3832, inset 0 0 40px #000
+    }
+
+    .tube {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 22px);
+      background: #000;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 4px #000, 0 0 0 3px #060606
+    }
+
+    .chin {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 0;
+      color: #6b6759;
+      font: 12px/1 "Courier New", monospace;
+      letter-spacing: 2px
+    }
+
+    .led {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4dff7a;
+      box-shadow: 0 0 8px #4dff7a;
+      margin-left: 8px;
+      vertical-align: middle
+    }
+
+    #warp {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      filter: url(#barrel);
+      animation: flick .12s infinite
+    }
+
+    @keyframes flick {
+      0% {
+        opacity: .97
+      }
+
+      50% {
+        opacity: 1
+      }
+
+      100% {
+        opacity: .985
+      }
+    }
+
+    #scroll {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 9% 9% 12%;
+      color: var(--fg);
+      font-size: clamp(20px, 2.6vw, 28px);
+      line-height: 1.25;
+      text-shadow: 0 0 6px rgba(77, 255, 122, .65), 0 0 18px rgba(77, 255, 122, .25), 1px 0 rgba(255, 60, 60, .25), -1px 0 rgba(60, 120, 255, .25);
+      scrollbar-width: none
+    }
+
+    #scroll::-webkit-scrollbar {
+      display: none
+    }
+
+    #warp::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px)
+    }
+
+    #warp::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .65) 100%), linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 30%)
+    }
+
+    .roll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 16%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(120, 255, 160, .07), transparent);
+      animation: roll 7s linear infinite
+    }
+
+    @keyframes roll {
+      from {
+        top: -20%
+      }
+
+      to {
+        top: 110%
+      }
+    }
+
+    h1 {
+      font-size: 2.1em;
+      margin: .1em 0;
+      color: var(--hot);
+      letter-spacing: 2px
+    }
+
+    h2 {
+      margin: 1.3em 0 .3em;
+      color: var(--hot);
+      font-weight: 400
+    }
+
+    h2::before {
+      content: "## "
+    }
+
+    a {
+      color: var(--hot);
+      text-decoration: underline dotted
+    }
+
+    a:hover {
+      background: var(--fg);
+      color: #000;
+      text-shadow: none
+    }
+
+    p,
+    li {
+      margin: .25em 0
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    li::before {
+      content: "> ";
+      color: var(--dim)
+    }
+
+    .dim {
+      color: var(--dim)
+    }
+
+    .cur {
+      display: inline-block;
+      width: .6em;
+      height: 1em;
+      background: var(--fg);
+      vertical-align: -.12em;
+      animation: b 1s steps(2) infinite;
+      box-shadow: 0 0 8px var(--fg)
+    }
+
+    @keyframes b {
+      50% {
+        opacity: 0
+      }
+    }
+
+    .sec {
+      opacity: 0;
+      transition: opacity .4s
+    }
+
+    .sec.on {
+      opacity: 1
+    }
+
+    .links a {
+      margin-right: .9em
+    }
+
+    .proj {
+      margin: .7em 0;
+      padding-left: .7em;
+      border-left: 2px solid var(--dim)
+    }
+
+    .proj b {
+      color: var(--hot)
+    }
+
+    .proj p {
+      margin: .1em 0
+    }
+
+    .tag {
+      color: #000;
+      background: var(--fg);
+      padding: 0 .35em;
+      font-size: .7em;
+      text-shadow: none;
+      vertical-align: .1em
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="barrel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"
+      filterUnits="objectBoundingBox">
+      <feImage id="map" x="0" y="0" width="800" height="600" preserveAspectRatio="none" result="m" />
+      <feDisplacementMap id="disp" in="SourceGraphic" in2="m" scale="60" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <div class="monitor">
+    <div class="tube">
+      <div id="warp">
+        <div class="roll"></div>
+        <div id="scroll">
+          <div id="boot"></div>
+          <div id="cv" style="display:none">
+            <div class="sec">
+              <h1>MANISH DHAKAL</h1>
+              <p>Computer Science and IT Student · Systems programmer in training</p>
+              <p class="dim">Email: <a href="mailto:dhakalm909@gmail.com">dhakalm909@gmail.com</a></p>
+              <p class="links"><a href="https://github.com/mini-M-py">[Github]</a><a
+                  href="https://www.linkedin.com/in/manish-dhakal-b3760a349/">[Linkedin]</a><a
+                  href="https://x.com/MiniM_DOfficial?t=CuskxSAYuuE9dxpVUYKAig&amp;s=09">[Twitter]</a><a
+                  href="https://www.facebook.com/profile.php?id=100078372278205">[Facebook]</a></p>
+            </div>
+
+            <div class="sec">
+              <h2>ABOUT ME</h2>
+              <p>BSc CSIT student who learns by building. I write low-level software in C: a shell and a memory pool,. I like knowing what happens underneath the abstractions, and I use
+                Linux every day.</p>
+            </div>
+
+            <div class="sec">
+              <h2>PROJECTS</h2>
+              <div class="proj"><b>[03] Memory Pool</b>
+                <p>Custom memory pool in C, built to understand allocation, pointers and memory layout first-hand.</p>
+                <p class="dim">stack: C · <a href="https://github.com/zeneral/mem_pool">source</a></p>
+              </div>
+              <div class="proj"><b>[04] Shell</b>
+                <p>A command-line shell built from scratch to learn processes, pipes and how Unix runs programs.</p>
+                <p class="dim">stack: C · <a href="https://github.com/zeneral/shell">source</a></p>
+              </div>
+              <div class="proj"><b>[05] Messenger webapp</b>
+                <p>Chat web app, my first full project.</p>
+                <p class="dim"><a href="https://github.com/mini-M-py/mini_messenger.git">source</a></p>
+              </div>
+              <p class="dim">No formal work experience yet. These projects are my track record.</p>
+            </div>
+
+            <div class="sec">
+              <h2>EDUCATION</h2>
+              <p><b>Degree</b> - BSc. CSIT (TU) (2023-present)</p>
+            </div>
+
+            <div class="sec">
+              <h2>SKILLS</h2>
+                <li>Python, JavaScript</li>
+                <li>Linux, Git, GitHub</li>
+              </ul>
+              <p style="margin-top:1.5em">manish@cv:~$ <span class="cur"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chin"><span>MD-8000 · PHOSPHOR DISPLAY</span><span>POWER<i class="led"></i></span></div>
+  </div>
+
+  <script>
+    (function(){
+var tube=document.querySelector('.tube'),map=document.getElementById('map'),disp=document.getElementById('disp');
+var K=0.07;
+function build(){
+  var W=Math.round(tube.clientWidth),H=Math.round(tube.clientHeight);
+  if(!W||!H)return;
+  var S=2*K*Math.max(W,H),N=128,c=document.createElement('canvas');c.width=c.height=N;
+  var x=c.getContext('2d'),d=x.createImageData(N,N);
+  for(var j=0;j<N;j++)for(var i=0;i<N;i++){
+    var u=(i+.5)/N*2-1,v=(j+.5)/N*2-1,r2=u*u+v*v,k=(j*N+i)*4;
+    var dx=K*r2*u*W/2,dy=K*r2*v*H/2;
+    d.data[k]=Math.max(0,Math.min(255,Math.round((.5+dx/S)*255)));
+    d.data[k+1]=Math.max(0,Math.min(255,Math.round((.5+dy/S)*255)));
+    d.data[k+2]=128;d.data[k+3]=255;
+  }
+  x.putImageData(d,0,0);
+  map.setAttribute('width',W);map.setAttribute('height',H);
+  map.setAttribute('href',c.toDataURL());
+  disp.setAttribute('scale',S);
+}
+build();addEventListener('resize',build);
+new ResizeObserver(build).observe(tube);
+
+var lines=['MD-8000 BIOS v2.3  (c) 1987','MEMORY CHECK ........ 640K OK','MOUNTING /dev/cv ...... OK','> cat cv.txt'];
+var boot=document.getElementById('boot'),cv=document.getElementById('cv'),secs=[].slice.call(document.querySelectorAll('.sec'));
+var li=0,ci=0,cur=document.createElement('div');boot.appendChild(cur);
+function type(){
+  if(li>=lines.length){setTimeout(show,350);return}
+  var l=lines[li];
+  if(ci<l.length){cur.textContent=l.slice(0,++ci);setTimeout(type,l[0]=='>'?60:14)}
+  else{li++;ci=0;cur=document.createElement('div');boot.appendChild(cur);setTimeout(type,160)}
+}
+function show(){
+  boot.style.display='none';cv.style.display='block';
+  secs.forEach(function(s,i){setTimeout(function(){s.classList.add('on')},i*350)});
+}
+type();
+})();
+  </script>
+</body>
+
+</html>
